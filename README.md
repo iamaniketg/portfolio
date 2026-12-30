@@ -2,7 +2,7 @@
 
 Personal portfolio website — Java Backend Engineer & Agentic AI.
 
-**Live:** https://portfolio-indol-gamma-64.vercel.app
+**Live:** https://aniketg06.vercel.app
 
 ## Stack
 
