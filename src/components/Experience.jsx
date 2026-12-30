@@ -14,7 +14,7 @@ export default function Experience() {
         <Reveal>
         <div className="timeline">
           {experience.map((job, i) => (
-            <Reveal key={job.company} delay={i * 120}>
+            <Reveal key={job.company} delay={i * 120} className={i % 2 ? 'from-right' : 'from-left'}>
               <div className="exp-item">
                 <div className="exp-card">
                   <div className="exp-head">

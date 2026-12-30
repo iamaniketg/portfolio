@@ -34,7 +34,7 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? 'scrolled' : ''} ${open ? 'open' : ''}`}>
       <div className="container navbar-inner">
         <a href="#top" className="logo">
-          ~/aniket<span>.</span>
+          ~/aniket<span className="grad">.</span>
           <span className="cursor" />
         </a>
 

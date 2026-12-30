@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
+import IntroLoader from './components/IntroLoader'
 import Hero from './components/Hero'
 import TechMarquee from './components/TechMarquee'
 import About from './components/About'
@@ -30,7 +31,22 @@ function ScrollProgress() {
   )
 }
 
+function Spotlight() {
+  useEffect(() => {
+    const move = (e) => {
+      const root = document.documentElement
+      root.style.setProperty('--mx', `${e.clientX}px`)
+      root.style.setProperty('--my', `${e.clientY}px`)
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    return () => window.removeEventListener('pointermove', move)
+  }, [])
+  return <div className="spotlight" aria-hidden="true" />
+}
+
 export default function App() {
+  const [ready, setReady] = useState(false)
+
   return (
     <>
       <div className="app-bg" aria-hidden="true" />
@@ -38,10 +54,13 @@ export default function App() {
         <i className="orb orb-1" />
         <i className="orb orb-2" />
         <i className="orb orb-3" />
+        <i className="orb orb-4" />
       </div>
+      <Spotlight />
+      <div className="noise" aria-hidden="true" />
       <ScrollProgress />
       <Navbar />
-      <main>
+      <main className={ready ? 'main-in' : undefined}>
         <Hero />
         <TechMarquee />
         <About />
@@ -52,6 +71,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <IntroLoader onDone={() => setReady(true)} />
     </>
   )
 }

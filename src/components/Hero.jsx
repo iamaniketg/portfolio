@@ -104,15 +104,17 @@ export default function Hero() {
 
           <Reveal delay={80}>
             <h1>
-              Hi, I'm <span className="accent">{profile.firstName}</span>.
+              <span className="mask"><span style={{ animationDelay: '0.05s' }}>Hi, I'm</span></span>{' '}
+              <span className="mask"><span className="accent" style={{ animationDelay: '0.22s' }}>{profile.firstName}</span><span className="accent" style={{ animationDelay: '0.3s' }}>.</span></span>
               <br />
-              I build backend systems.
+              <span className="mask"><span style={{ animationDelay: '0.45s' }}>I build</span></span>{' '}
+              <span className="mask"><span className="accent grad-text" style={{ animationDelay: '0.6s' }}>backend systems.</span></span>
             </h1>
           </Reveal>
 
           <Reveal delay={160}>
             <div className="role-line">
-              <span className={`role-text ${fading ? 'fading' : ''}`}>
+              <span className={`role-text grad-text ${fading ? 'fading' : ''}`}>
                 &gt; {profile.rotatingRoles[roleIdx]}
               </span>
             </div>
