@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data/portfolio'
 import { GitHubIcon, LinkedInIcon, DownloadIcon, MapPinIcon, MailIcon } from './icons'
+import BatSignal from './BatSignal'
 import Reveal from './Reveal'
 
 const TERMINAL_LINES = [
@@ -93,6 +94,7 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top">
+      <BatSignal />
       <div className="container hero-grid">
         <div>
           <Reveal>

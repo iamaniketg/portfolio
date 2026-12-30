@@ -13,7 +13,7 @@ export default function Footer() {
           <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="#top">Back to top ↑</a>
         </div>
-        <p className="mono">built with react + vite</p>
+        <p className="mono">batcomputer os · react + vite</p>
       </div>
     </footer>
   )

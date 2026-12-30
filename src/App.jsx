@@ -9,6 +9,7 @@ import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Certifications from './components/Certifications'
 import Contact from './components/Contact'
+import Skyline from './components/Skyline'
 import Footer from './components/Footer'
 
 function ScrollProgress() {
@@ -69,6 +70,7 @@ export default function App() {
         <Projects />
         <Certifications />
         <Contact />
+        <Skyline />
       </main>
       <Footer />
       <IntroLoader onDone={() => setReady(true)} />

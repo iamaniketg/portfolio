@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { BatMark } from './icons'
 
 const STRAIN_MS = 1200   // doors trembling under force
 const OPEN_MS = 2100     // slow heavy slide apart
@@ -65,6 +66,7 @@ export default function IntroLoader({ onDone }) {
       <div className="intro-seam" />
       <div className="intro-flash" />
       <div className="intro-ui">
+        <BatMark size={46} className="intro-bat" />
         <div className="intro-mark">
           ~/aniket<span className="grad">.</span>
         </div>
