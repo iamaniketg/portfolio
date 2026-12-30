@@ -15,13 +15,37 @@ const TERMINAL_LINES = [
 ]
 
 function TerminalCard() {
-  const [visible, setVisible] = useState(0)
+  const [done, setDone] = useState([])
+  const [current, setCurrent] = useState('')
+  const [currentMeta, setCurrentMeta] = useState(null)
+  const finished = done.length >= TERMINAL_LINES.length && !currentMeta
 
   useEffect(() => {
-    if (visible >= TERMINAL_LINES.length) return
-    const t = setTimeout(() => setVisible((v) => v + 1), visible === 0 ? 500 : 420)
-    return () => clearTimeout(t)
-  }, [visible])
+    let li = 0
+    let ci = 0
+    let timer
+
+    const tick = () => {
+      if (li >= TERMINAL_LINES.length) return
+      const line = TERMINAL_LINES[li]
+      ci += 1
+      setCurrent(line.text.slice(0, ci))
+      setCurrentMeta(line)
+      if (ci >= line.text.length) {
+        setDone((prev) => [...prev, line])
+        setCurrent('')
+        setCurrentMeta(null)
+        li += 1
+        ci = 0
+        timer = setTimeout(tick, 380)
+      } else {
+        timer = setTimeout(tick, 16 + Math.random() * 26)
+      }
+    }
+
+    timer = setTimeout(tick, 700)
+    return () => clearTimeout(timer)
+  }, [])
 
   return (
     <div className="terminal">
@@ -30,7 +54,7 @@ function TerminalCard() {
         <span>zsh — ~/portfolio</span>
       </div>
       <div className="terminal-body">
-        {TERMINAL_LINES.slice(0, visible).map((line, i) => (
+        {done.map((line, i) => (
           <div
             key={i}
             className={`t-line ${line.kind === 'cmd' ? 't-cmd' : `t-out ${line.cls || ''}`}`}
@@ -38,11 +62,15 @@ function TerminalCard() {
             {line.text}
           </div>
         ))}
-        {visible < TERMINAL_LINES.length ? (
-          <span className="t-cursor" />
-        ) : (
-          <span className="t-cursor" style={{ animationDelay: '0.4s' }} />
+        {currentMeta && (
+          <div
+            className={`t-line ${currentMeta.kind === 'cmd' ? 't-cmd' : `t-out ${currentMeta.cls || ''}`}`}
+          >
+            {current}
+            <span className="t-cursor" />
+          </div>
         )}
+        {finished && <span className="t-cursor" />}
       </div>
     </div>
   )

@@ -180,6 +180,14 @@ export const education = {
   cgpa: 'CGPA 8.20',
 }
 
+export const marqueeItems = [
+  'Java 21', 'Spring Boot', 'Apache Kafka', 'Kafka Streams', 'LangGraph',
+  'RAG', 'MCP', 'Agentic AI', 'Microservices', 'Redis', 'MySQL', 'MongoDB',
+  'Kubernetes (GKE)', 'AWS', 'Docker', 'Jenkins', 'GitHub Actions',
+  'Prometheus', 'Grafana', 'OpenTelemetry', 'Spring Security', 'JWT',
+  'Event-Driven Architecture', 'System Design',
+]
+
 export const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },

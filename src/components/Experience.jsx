@@ -11,6 +11,7 @@ export default function Experience() {
           title="Experience"
           sub="Where I've shipped — with the numbers that mattered."
         />
+        <Reveal>
         <div className="timeline">
           {experience.map((job, i) => (
             <Reveal key={job.company} delay={i * 120}>
@@ -44,6 +45,7 @@ export default function Experience() {
             </Reveal>
           ))}
         </div>
+        </Reveal>
       </div>
     </section>
   )

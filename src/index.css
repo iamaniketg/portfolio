@@ -761,6 +761,181 @@ section { padding: 96px 0; position: relative; }
 }
 .footer-links a:hover { color: var(--accent); }
 
+/* ── Scroll progress bar ──────────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 300;
+  pointer-events: none;
+}
+.scroll-progress .bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #38bdf8, var(--accent));
+  background-size: 200% 100%;
+  animation: progress-flow 3s linear infinite;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@keyframes progress-flow { to { background-position: 200% 0; } }
+
+/* ── Floating background orbs ─────────────────────────────── */
+.bg-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.5;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+.orb-1 {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.14), transparent 70%);
+  top: -160px; left: -140px;
+}
+.orb-2 {
+  width: 460px; height: 460px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.11), transparent 70%);
+  top: 30%; right: -180px;
+  animation-delay: -6s;
+  animation-duration: 20s;
+}
+.orb-3 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.09), transparent 70%);
+  bottom: -160px; left: 30%;
+  animation-delay: -11s;
+  animation-duration: 22s;
+}
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(70px, 50px) scale(1.18); }
+}
+
+/* ── Tech marquee ─────────────────────────────────────────── */
+.marquee {
+  overflow: hidden;
+  padding: 30px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 17, 28, 0.5);
+  position: relative;
+}
+.marquee::before, .marquee::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 140px;
+  z-index: 2;
+  pointer-events: none;
+}
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.marquee::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 52px;
+  padding-right: 52px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.marquee-item .sep { color: var(--accent); opacity: 0.7; }
+@keyframes marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* ── Navbar active link ───────────────────────────────────── */
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::before { content: '› '; }
+
+/* ── Animated hero accent text ────────────────────────────── */
+.hero h1 .accent {
+  background: linear-gradient(90deg, #4ade80, #38bdf8, #a78bfa, #4ade80);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-x 7s linear infinite;
+}
+@keyframes gradient-x { to { background-position: 300% 0; } }
+
+/* ── Terminal float ───────────────────────────────────────── */
+.terminal { animation: float 7s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ── Button shine sweep ───────────────────────────────────── */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -90%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.btn-primary:hover::after { left: 140%; }
+
+/* ── Project card 3D tilt ─────────────────────────────────── */
+.project-card {
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+.project-card .project-name { transition: color 0.25s ease; }
+.project-card:hover .project-name { color: var(--accent); }
+
+/* ── Timeline draw-in ─────────────────────────────────────── */
+.reveal .timeline::before {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.reveal.visible .timeline::before { transform: scaleY(1); }
+
+/* ── Skill chips cascade on reveal ────────────────────────── */
+.reveal.visible .chip { animation: chip-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.reveal.visible .chip:nth-child(1) { animation-delay: 0.06s; }
+.reveal.visible .chip:nth-child(2) { animation-delay: 0.11s; }
+.reveal.visible .chip:nth-child(3) { animation-delay: 0.16s; }
+.reveal.visible .chip:nth-child(4) { animation-delay: 0.21s; }
+.reveal.visible .chip:nth-child(5) { animation-delay: 0.26s; }
+.reveal.visible .chip:nth-child(6) { animation-delay: 0.31s; }
+.reveal.visible .chip:nth-child(7) { animation-delay: 0.36s; }
+.reveal.visible .chip:nth-child(8) { animation-delay: 0.4s; }
+.reveal.visible .chip:nth-child(n+9) { animation-delay: 0.44s; }
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
 /* ── Responsive ───────────────────────────────────────────── */
 @media (max-width: 960px) {
   .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
